@@ -32,6 +32,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .screen.on{display:flex}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);min-height:28px;margin-bottom:8px}
+.lang{display:flex;align-items:center;gap:10px}
+.lang button{min-height:44px;margin:-8px 0;padding:0;color:var(--ink);font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .top b{font-weight:500;color:var(--ink)}
 h1{font-size:clamp(30px,8.4vw,42px);line-height:1.22;font-weight:700;letter-spacing:-.01em;margin:6px 0 16px}
 h1 small{display:block;margin-top:10px;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:0;color:var(--sub)}
@@ -66,7 +68,7 @@ details[open] summary::after{content:"−"}
 .contact{font-size:12px;color:var(--sub);text-align:center;margin:14px 0 0;line-height:1.7;-webkit-user-select:text;user-select:text}
 </style>
 <section id="s-intro" class="screen on">
-  <div class="top"><b id="siteName"></b><span class="num">約30秒</span></div>
+  <div class="top"><b id="siteName"></b><span class="lang"><span class="num">約1分</span><button id="btnLang" type="button"></button></span></div>
   <div class="hero" aria-hidden="true">
     <span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span>
     <svg viewBox="0 0 310 200" fill="none" stroke="currentColor" stroke-opacity=".35">
@@ -104,7 +106,7 @@ details[open] summary::after{content:"−"}
 .read span{font-size:13px;color:var(--sub)}
 </style>
 <section id="s-grid" class="screen">
-  <div class="top"><span class="num">1 / 3</span><button id="btnBackIntro" aria-label="はじめに戻る">戻る</button></div>
+  <div class="top"><span class="num">1 / 5</span><button id="btnBackIntro" aria-label="はじめに戻る">戻る</button></div>
   <h2>いま、この場所の音は<br>どんなふうに感じますか？</h2>
   <p class="sub">近いところに指を置いてください。動かして調整できます。</p>
   <div class="field" id="field" role="application" aria-label="快適さと活気の2軸の図">
@@ -117,17 +119,17 @@ details[open] summary::after{content:"−"}
   <div class="read" id="read" aria-live="polite"><span>中心は「どちらでもない」</span></div>
   <div class="grow"></div>
   <button id="btnNext" class="cta" disabled>次へ</button>
-  <div class="bar"><i style="width:25%"></i></div>
+  <div class="bar"><i style="width:16%"></i></div>
 </section>
 
 <!-- 3. 場所に合っているか -->
 <section id="s-fit" class="screen">
-  <div class="top"><span class="num">2 / 3</span><button id="btnBackGrid">戻る</button></div>
+  <div class="top"><span class="num">2 / 5</span><button id="btnBackGrid">戻る</button></div>
   <h2>この場所の音は、この場所に<br>合っていると思いますか？</h2>
   <div class="scale num" id="fitScale"></div>
   <div class="ends"><span>まったく合っていない</span><span>とても合っている</span></div>
   <div class="grow"></div>
-  <div class="bar"><i style="width:50%"></i></div>
+  <div class="bar"><i style="width:33%"></i></div>
 </section>
 
 <!-- 4. 滞在意向 -->
@@ -139,21 +141,48 @@ details[open] summary::after{content:"−"}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
 </style>
 <section id="s-stay" class="screen">
-  <div class="top"><span class="num">3 / 3</span><button id="btnBack">戻る</button></div>
+  <div class="top"><span class="num">3 / 5</span><button id="btnBack">戻る</button></div>
   <h2>この場所に、もう少し<br>いたいと思いますか？</h2>
   <div class="scale num" id="stayScale"></div>
   <div class="ends"><span>まったく思わない</span><span>とても思う</span></div>
   <div class="grow"></div>
-  <div class="bar"><i style="width:75%"></i></div>
+  <div class="bar"><i style="width:50%"></i></div>
 </section>
 
-<!-- 5. 謝礼 -->
+<!-- 5. 回答者について -->
+<style>
+.q{font-size:17px;font-weight:700;line-height:1.4;margin:14px 0 8px}
+.q small{white-space:nowrap;font-size:13px;font-weight:400;color:var(--sub);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.about .cta{margin-top:22px}
+</style>
+<section id="s-you" class="screen about">
+  <div class="top"><span class="num">4 / 5</span><button id="btnBackStay">戻る</button></div>
+  <h2>あなたについて<br>教えてください</h2>
+  <p class="q">性別</p><div class="chips" id="c-gender" role="group" aria-label="性別"></div>
+  <p class="q">年代</p><div class="chips" id="c-age" role="group" aria-label="年代"></div>
+  <div class="grow"></div>
+  <button id="btnYou" class="cta" disabled>次へ</button>
+  <div class="bar"><i style="width:66%"></i></div>
+</section>
+<section id="s-visit" class="screen about">
+  <div class="top"><span class="num">5 / 5</span><button id="btnBackYou">戻る</button></div>
+  <p class="q" style="margin-top:4px"><span id="qPurpose"></span><small>複数可</small></p><div class="chips" id="c-purpose" role="group" aria-labelledby="qPurpose"></div>
+  <p class="q"><span id="qActivity"></span><small>複数可</small></p><div class="chips" id="c-activity" role="group" aria-labelledby="qActivity"></div>
+  <div class="grow"></div>
+  <button id="btnVisit" class="cta" disabled>回答を送る</button>
+  <div class="bar"><i style="width:83%"></i></div>
+</section>
+
+<!-- 6. 謝礼 -->
 <style>
 a.cta{display:flex;align-items:center;justify-content:center;text-decoration:none}
 a.cta.alt{margin-top:10px;background:none;color:var(--ink);box-shadow:0 0 0 1.5px var(--line) inset}
 a.cta.off{opacity:.22;pointer-events:none}
 .steps{margin:6px 0 20px;padding-left:1.4em;font-size:15px}.steps li{margin:4px 0}
-.addr{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px}
+.addr{margin-bottom:18px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px}
 .addr p{margin:0;font-size:13px;color:var(--sub)}
 .addr div{display:flex;align-items:center;gap:10px;margin-top:4px}
 .addr b{flex:1;font-size:15px;font-weight:500;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
@@ -176,7 +205,7 @@ a.cta.off{opacity:.22;pointer-events:none}
   <p class="fine" id="giftNote"></p>
 </section>
 
-<!-- 6. おわり -->
+<!-- 7. おわり -->
 <style>
 .done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .mini{width:132px;height:132px;border-radius:28px;position:relative;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;margin-bottom:26px}
@@ -211,7 +240,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.6.0",
+  appVersion: "1.7.0",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -233,7 +262,7 @@ var CONFIG = {
     introLead: "まちの音の聞こえ方と、過ごしやすさの関係を調べる研究です。",
     details: [
       ["この調査について", "Good Life on Earth（東京大学 One Earth Guardians育成機構）の LiSH Challenge Program の一環として、施設の音環境が、そこで過ごす人の感じ方にどう関わるかを調べています。"],
-      ["記録する内容", "図の上で選んだ位置、「場所に合っているか」「もう少しいたいか」の答え、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
+      ["記録する内容", "図の上で選んだ位置、「場所に合っているか」「もう少しいたいか」の答え、性別、年代、来た目的、いましていること、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
       ["回答の使いみち", "研究の目的にだけ使い、個人が分からない形で集計して発表することがあります。"],
       ["謝礼について", "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。ご希望の方は、回答のあとの画面から空メールを送ってください。届いたメールアドレスと差出人名は、抽選と謝礼の送付にだけ使い、送付が済んだら削除します。アンケートの回答には記録されません。"],
       ["未成年の方へ", "中学生以下の方は、保護者の方の同意を得てからお答えください。"]
@@ -243,13 +272,68 @@ var CONFIG = {
     giftSteps: ["下のボタンでメールの作成画面を開く", "何も書かずに、メールの「送信」を押す"],
     giftNote: "応募はお一人様1回限りです。メールの設定によっては、差出人名も届きます。メールアドレスと差出人名は抽選と謝礼の送付にだけ使い、送付が済んだら削除します。",
     thanks: "回答は研究に使わせていただきます。"
+  },
+  textEn: {
+    introTitle: "How do the sounds here feel to you right now?",
+    introTitleBySite: { MoN: "How do you feel the sounds in Tatami?", MoN_Tatami: "How do you feel the sounds in Tatami?" },
+    introLead: "A study of how the sounds of a place relate to how comfortable it is to spend time there.",
+    details: [
+      ["About this study", "This survey is part of the LiSH Challenge Program by Good Life on Earth (One Earth Guardians Development Program, The University of Tokyo). We are studying how the sound environment of a place relates to how people feel there."],
+      ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the place and whether you want to stay longer, your gender, age group, reason for visiting and what you are doing now, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
+      ["How we use your answers", "Your answers are used for research only. Results may be published in a form that does not identify anyone."],
+      ["About the gift", "100 people chosen at random will receive a 1,000 yen Amazon gift card. To enter, send us a blank email from the screen after the survey. Your email address and sender name are used only for the draw and for sending the gift, and are deleted afterwards. They are not recorded with your survey answers."],
+      ["If you are under 16", "If you are in junior high school or younger, please ask a parent or guardian for permission before answering."]
+    ],
+    contact: "Good Life on Earth, LiSH Challenge Program<br>Contact: miwatanaka@soundoutarch.com (Tanaka)",
+    giftLead: "100 people chosen at random will receive a 1,000 yen Amazon gift card.",
+    giftSteps: ["Tap the button below to open a new email", "Leave it blank and tap Send in your email app"],
+    giftNote: "One entry per person. Depending on your email settings, your sender name may also reach us. Your address and name are used only for the draw and for sending the gift, and are deleted afterwards.",
+    thanks: "Your answers will be used for our research."
   }
+};
+
+/* 英語の画面に出す言葉（左が日本語の画面の言葉）。保存する答えは、どちらの言語でも日本語 */
+var EN = {
+  "約1分": "About 1 min", "この調査について": "About this study", "同意して回答する": "Agree and start", "戻る": "Back", "次へ": "Next",
+  "いま、この場所の音は<br>どんなふうに感じますか？": "How do the sounds here feel to you right now?",
+  "近いところに指を置いてください。動かして調整できます。": "Touch the point that fits best. You can move it.",
+  "この場所の音は、この場所に<br>合っていると思いますか？": "Do the sounds here suit this place?",
+  "まったく合っていない": "Not at all", "とても合っている": "Very much",
+  "この場所に、もう少し<br>いたいと思いますか？": "Would you like to stay here a little longer?",
+  "まったく思わない": "Not at all", "とても思う": "Very much",
+  "あなたについて<br>教えてください": "About you", "性別": "Gender", "年代": "Age group", "複数可": "Choose any", "回答を送る": "Send answers",
+  "回答を受け付けました": "Your answers have been received", "謝礼を受け取りますか？": "Would you like to enter the gift draw?",
+  "メールアプリが開かないときの宛先": "If your email app does not open, write to", "コピー": "Copy", "コピーしました": "Copied", "長押しでコピー": "Hold to copy",
+  "メールアプリを開く": "Open email app", "Gmailで開く": "Open in Gmail", "終わる": "Finish",
+  "ありがとうございました": "Thank you", "謝礼の応募方法を見る": "How to enter the gift draw",
+  "この端末からはすでに回答をいただいています。": "We have already received an answer from this device.",
+  "中心は「どちらでもない」": "The center means neither", "どちらでもない": "Neither", "位置は何度でも変えられます": "You can move it as often as you like",
+  "少し ": "Slightly ", "とても ": "Very ",
+  "快適": "Pleasant", "不快": "Unpleasant", "活気がある": "Eventful", "活気がない": "Uneventful",
+  "心地よい": "Pleasant", "にぎやかで心地よい": "Vibrant", "騒がしい": "Chaotic", "単調": "Monotonous", "落ち着く": "Calm",
+  "女性": "Female", "男性": "Male", "その他": "Other", "答えない": "Prefer not to say",
+  "10代以下": "Under 20", "20代": "20s", "30代": "30s", "40代": "40s", "50代": "50s", "60代": "60s", "70代以上": "70 or over",
+  "{place}には、何をしに来ましたか？": "What brought you to {place}?", "いま、{place}で何をしていますか？": "What are you doing at {place} now?", "ここ": "this place",
+  "展示・イベント": "Exhibition or event", "食事・カフェ": "Food or cafe", "買い物": "Shopping", "休憩": "Taking a break", "待ち合わせ": "Meeting someone",
+  "仕事・勉強": "Work or study", "散歩・見学": "Walking around", "通りがかり": "Just passing by",
+  "休んでいる": "Resting", "話している": "Talking", "展示・イベントを見ている": "Seeing an exhibition or event", "飲食している": "Eating or drinking",
+  "スマホや本を見ている": "Using a phone or reading", "人を待っている": "Waiting for someone", "歩いている": "Walking",
+  "アンケート謝礼の応募": "Survey gift entry"
 };
 
 var SITE_NAMES = { MoN: "MoN Takanawa", MoN_Tatami: "MoN Takanawa　Tatami", GatewayPark: "Gateway Park", MIMURE: "MIMURE" };
 
 /* 軸の両端 */
 var AXES = { right: "快適", left: "不快", top: "活気がある", bottom: "活気がない" };
+
+/* 回答者についての質問。{place} には場所の名前が入る。multi は複数選択 */
+var PLACE = { MoN: "MoN", MoN_Tatami: "MoN", GatewayPark: "Gateway Park" };
+var ABOUT = {
+  gender: { opts: ["女性", "男性", "その他", "答えない"] },
+  age: { opts: ["10代以下", "20代", "30代", "40代", "50代", "60代", "70代以上", "答えない"] },
+  purpose: { multi: true, q: "{place}には、何をしに来ましたか？", opts: ["展示・イベント", "食事・カフェ", "買い物", "休憩", "待ち合わせ", "仕事・勉強", "散歩・見学", "通りがかり", "その他"] },
+  activity: { multi: true, q: "いま、{place}で何をしていますか？", opts: ["休んでいる", "話している", "展示・イベントを見ている", "飲食している", "スマホや本を見ている", "仕事・勉強", "人を待っている", "歩いている", "その他"] }
+};
 
 /* 指を置いた位置に出す言葉（角度0度＝快適、90度＝活気がある）。仮の訳 */
 var LIVE = [
@@ -273,20 +357,35 @@ function show(id) {
 }
 function newState() {
   return { sessionId: Math.random().toString(36).slice(2, 10) + Date.now().toString(36),
-    tStart: 0, tGridShown: 0, tGridTap: 0, valence: null, arousal: null, xpx: null, ypx: null, tapCount: 0, appropriate: null };
+    tStart: 0, tGridShown: 0, tGridTap: 0, valence: null, arousal: null, xpx: null, ypx: null, tapCount: 0, appropriate: null, about: { gender: [], age: [], purpose: [], activity: [] } };
 }
 function cleanSite(v) { return String(v || "unknown").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 32) || "unknown"; }
 
 /* 店頭の端末では、来場者のメールアプリを開けないので謝礼の画面を出さない */
 function giftOn() { return CONFIG.gift.enabled && params.mode !== "kiosk"; }
 
+/* ===== 言語 ===== */
+var LANG = "ja", STATIC = [];
+function tr(x) { return LANG === "en" && EN[x] ? EN[x] : x; }
+function setLang(l) {
+  LANG = l === "en" ? "en" : "ja";
+  document.documentElement.lang = LANG;
+  STATIC.forEach(function (e) { e[0].innerHTML = tr(e[1]); });
+  $("btnLang").textContent = LANG === "en" ? "日本語" : "English";
+  $("btnLang").lang = LANG === "en" ? "ja" : "en";
+  renderText();
+}
+function collectStatic() {
+  document.querySelectorAll(".app .screen:not(#admin) *").forEach(function (e) { if (EN[e.innerHTML]) STATIC.push([e, e.innerHTML]); });
+}
+
 /* ===== 文章 ===== */
 function renderText() {
-  var T = CONFIG.text;
+  var T = LANG === "en" ? CONFIG.textEn : CONFIG.text;
   $("siteName").textContent = SITE_NAMES[params.site] || (params.site === "unknown" ? "音環境アンケート" : params.site);
   $("introTitle").innerHTML = T.introTitleBySite[params.site] || T.introTitle;
   $("introLead").textContent = T.introLead;
-  $("introDetails").innerHTML = T.details.filter(function (d) { return CONFIG.gift.enabled || d[0] !== "謝礼について"; })
+  $("introDetails").innerHTML = T.details.filter(function (d, i) { return CONFIG.gift.enabled || i !== 3; })
     .map(function (d) { return "<h3>" + esc(d[0]) + "</h3><p>" + esc(d[1]) + "</p>"; }).join("");
   $("contactNote").innerHTML = T.contact;
   $("giftLead").textContent = T.giftLead;
@@ -297,15 +396,22 @@ function renderText() {
   $("btnCopy").hidden = !to;
   $("btnGift").classList.toggle("off", !to);
   if (to) {
-    var su = encodeURIComponent(CONFIG.gift.subject + "（" + params.site + "）"), ua = navigator.userAgent, gm = $("btnGmail");
+    var su = encodeURIComponent(tr(CONFIG.gift.subject) + (LANG === "en" ? " (" + params.site + ")" : "（" + params.site + "）")), ua = navigator.userAgent, gm = $("btnGmail");
     $("btnGift").href = "mailto:" + to + "?subject=" + su;
     /* 標準のメールアプリを設定していない人向け。Androidは上のボタンでGmailも選べるので出さない */
     if (/iPhone|iPod|iPad/.test(ua)) { gm.href = "googlegmail:///co?to=" + to + "&subject=" + su; gm.hidden = false; }
     else if (!/Android/.test(ua)) { gm.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + su; gm.target = "_blank"; gm.rel = "noopener"; gm.hidden = false; }
   }
   $("btnGiftAgain").hidden = !giftOn();
-  $("labR").textContent = AXES.right; $("labL").textContent = AXES.left;
-  $("labT").textContent = AXES.top; $("labB").textContent = AXES.bottom;
+  $("labR").textContent = tr(AXES.right); $("labL").textContent = tr(AXES.left);
+  $("labT").textContent = tr(AXES.top); $("labB").textContent = tr(AXES.bottom);
+  Object.keys(ABOUT).forEach(function (k) {
+    var b = $("c-" + k).children;
+    for (var i = 0; i < b.length; i++) b[i].textContent = tr(ABOUT[k].opts[i]);
+    $("c-" + k).setAttribute("aria-label", tr({ gender: "性別", age: "年代" }[k] || ABOUT[k].q).replace("{place}", tr(PLACE[params.site] || "ここ")));
+  });
+  $("qPurpose").textContent = tr(ABOUT.purpose.q).replace("{place}", tr(PLACE[params.site] || "ここ"));
+  $("qActivity").textContent = tr(ABOUT.activity.q).replace("{place}", tr(PLACE[params.site] || "ここ"));
 }
 
 /* ===== 2軸の図 ===== */
@@ -329,12 +435,12 @@ function place(evt) {
 }
 function updateRead() {
   var v = state.valence, a = state.arousal, k = Math.sqrt(v * v + a * a);
-  if (!CONFIG.showLiveLabel) { $("read").innerHTML = "<span>位置は何度でも変えられます</span>"; return; }
-  if (k < 0.18) { $("read").innerHTML = "<b>どちらでもない</b><span>位置は何度でも変えられます</span>"; return; }
+  if (!CONFIG.showLiveLabel) { $("read").innerHTML = "<span>" + tr("位置は何度でも変えられます") + "</span>"; return; }
+  if (k < 0.18) { $("read").innerHTML = "<b>" + tr("どちらでもない") + "</b><span>" + tr("位置は何度でも変えられます") + "</span>"; return; }
   var deg = (Math.atan2(a, v) * 180 / Math.PI + 360) % 360, best = LIVE[0], bd = 999;
   LIVE.forEach(function (l) { var dd = Math.abs(((deg - l[0]) + 540) % 360 - 180); if (dd < bd) { bd = dd; best = l; } });
   var amt = k < 0.55 ? "少し " : (k < 0.95 ? "" : "とても ");
-  $("read").innerHTML = "<b>" + esc(amt + best[1]) + "</b><span>位置は何度でも変えられます</span>";
+  $("read").innerHTML = "<b>" + esc(LANG === "en" && amt ? tr(amt) + tr(best[1]).toLowerCase() : tr(amt + best[1])) + "</b><span>" + tr("位置は何度でも変えられます") + "</span>";
 }
 function down(evt) {
   evt.preventDefault();
@@ -362,7 +468,7 @@ function startSurvey() {
   state.tStart = state.tGridShown = Date.now();
   $("dot").style.display = "none";
   $("btnNext").disabled = true;
-  $("read").innerHTML = "<span>中心は「どちらでもない」</span>";
+  $("read").innerHTML = "<span>" + tr("中心は「どちらでもない」") + "</span>";
   show("s-grid"); bumpIdle();
 }
 function toFit() {
@@ -391,26 +497,52 @@ function afterStay(stay, btn) {
     rt_grid_ms: state.tGridTap - state.tGridShown, rt_total_ms: Date.now() - state.tStart,
     session_id: state.sessionId, app_version: CONFIG.appVersion
   };
-  /* メールアプリに移っても回答が失われないよう、謝礼の画面より先に保存する */
-  enqueue(pending); flush();
+  setTimeout(function () { drawAbout(); show("s-you"); bumpIdle(); }, 220);
+}
+function drawAbout() {
+  Object.keys(ABOUT).forEach(function (k) {
+    var b = $("c-" + k).children;
+    for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", state.about[k].indexOf(ABOUT[k].opts[i]) >= 0);
+  });
+  $("btnYou").disabled = !(state.about.gender.length && state.about.age.length);
+  $("btnVisit").disabled = !(state.about.purpose.length && state.about.activity.length);
+}
+function pick(k, o) {
+  var a = state.about[k], i = a.indexOf(o);
+  if (i >= 0) a.splice(i, 1); else { if (!ABOUT[k].multi) a.length = 0; a.push(o); }
+  drawAbout(); bumpIdle();
+}
+/* 謝礼の画面より先に保存する。途中で離れた人の分も、答えたところまで残す */
+function saveAnswer() {
+  if (!pending || pending._saved) return;
+  Object.keys(ABOUT).forEach(function (k) { pending[k] = ABOUT[k].opts.filter(function (o) { return state.about[k].indexOf(o) >= 0; }).join(";"); });
+  pending.lang = LANG;
+  pending.rt_total_ms = Date.now() - state.tStart;
+  pending._saved = true;
+  var rec = {}; for (var k in pending) if (k !== "_saved") rec[k] = pending[k];
+  enqueue(rec); flush();
   if (params.mode !== "kiosk") markDone();
-  setTimeout(function () { if (giftOn()) { show("s-gift"); bumpIdle(); } else finish(); }, 220);
+}
+function afterVisit() {
+  saveAnswer();
+  if (giftOn()) { show("s-gift"); bumpIdle(); } else finish();
 }
 function finish() {
   clearTimeout(idleTimer);
   if (!pending) { show("s-thanks"); return; }
+  saveAnswer();
   var md = $("miniDot");
   md.style.left = ((pending.valence + 1) / 2 * 100) + "%";
   md.style.top = ((1 - pending.arousal) / 2 * 100) + "%";
   pending = null;
-  $("thanksNote").textContent = CONFIG.text.thanks;
+  $("thanksNote").textContent = (LANG === "en" ? CONFIG.textEn : CONFIG.text).thanks;
   show("s-thanks");
   if (params.mode === "kiosk") setTimeout(function () { show("s-intro"); }, 4000);
 }
 function copyAddr() {
   var b = $("btnCopy");
-  function sel() { var g = getSelection(), rg = document.createRange(); rg.selectNodeContents($("giftAddr")); g.removeAllRanges(); g.addRange(rg); b.textContent = "長押しでコピー"; }
-  try { navigator.clipboard.writeText(CONFIG.gift.mailTo).then(function () { b.textContent = "コピーしました"; }, sel); } catch (e) { sel(); }
+  function sel() { var g = getSelection(), rg = document.createRange(); rg.selectNodeContents($("giftAddr")); g.removeAllRanges(); g.addRange(rg); b.textContent = tr("長押しでコピー"); }
+  try { navigator.clipboard.writeText(CONFIG.gift.mailTo).then(function () { b.textContent = tr("コピーしました"); }, sel); } catch (e) { sel(); }
 }
 function localTimeString(d) {
   function z(n) { return (n < 10 ? "0" : "") + n; }
@@ -422,7 +554,7 @@ function bumpIdle() {
 }
 function markDone() { try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (e) {} }
 function showAlreadyDone() {
-  $("thanksNote").textContent = "この端末からはすでに回答をいただいています。"; $("mini").style.display = "none"; show("s-thanks");
+  $("thanksNote").textContent = tr("この端末からはすでに回答をいただいています。"); $("mini").style.display = "none"; show("s-thanks");
 }
 function recentlyDone() {
   if (params.mode === "kiosk" || params.test) return false;
@@ -456,13 +588,13 @@ function flush() {
   } else if (isGAS()) {
     google.script.run.withSuccessHandler(function () { done(true); }).withFailureHandler(function () { done(false); }).saveResponses(payload);
   } else if (CONFIG.endpoint) {
-    fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+    fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
       .then(function () { done(true); }).catch(function () { done(false); });
   } else { flushing = false; updateBadge(); }
 }
 /* 列の順番。メールアドレスは回答と一緒に保存しない */
 var ROW_KEYS = ["client_time_local", "client_time", "site", "mode", "test", "valence", "arousal", "intensity", "angle_deg", "stay",
-  "x_px", "y_px", "grid_px", "tap_count", "rt_grid_ms", "rt_total_ms", "session_id", "app_version", "appropriate"];
+  "x_px", "y_px", "grid_px", "tap_count", "rt_grid_ms", "rt_total_ms", "session_id", "app_version", "appropriate", "gender", "age", "purpose", "activity", "lang"];
 function toRow(r) {
   var row = [localTimeString(new Date())];
   ROW_KEYS.forEach(function (k) { var v = r[k]; row.push(v === undefined || v === null ? "" : v); });
@@ -480,7 +612,7 @@ function updateBadge() {
 }
 
 /* ===== 管理用 ===== */
-var COLS = ["client_time_local", "site", "mode", "test", "valence", "arousal", "intensity", "angle_deg", "stay", "appropriate", "rt_grid_ms", "rt_total_ms", "tap_count", "session_id"];
+var COLS = ["client_time_local", "site", "mode", "test", "valence", "arousal", "intensity", "angle_deg", "stay", "appropriate", "gender", "age", "purpose", "activity", "rt_grid_ms", "rt_total_ms", "tap_count", "session_id"];
 function showAdmin() {
   var q = readQueue(), pend = q.filter(function (r) { return !r._sent; }).length;
   $("adminInfo").textContent = "この端末の記録 " + q.length + " 件（うち未送信 " + pend + " 件）";
@@ -501,7 +633,8 @@ function boot(p) {
   params.mode = p.mode === "kiosk" ? "kiosk" : "qr";
   params.test = p.test === "1";
   params.admin = p.admin === "1";
-  renderText();
+  collectStatic();
+  $("btnLang").addEventListener("click", function () { setLang(LANG === "en" ? "ja" : "en"); });
   var fs = $("fitScale");
   [1, 2, 3, 4, 5].forEach(function (n) {
     var b = document.createElement("button");
@@ -518,6 +651,20 @@ function boot(p) {
     b.addEventListener("click", function () { afterStay(n, b); });
     sc.appendChild(b);
   });
+  Object.keys(ABOUT).forEach(function (k) {
+    ABOUT[k].opts.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { pick(k, o); });
+      $("c-" + k).appendChild(b);
+    });
+  });
+  setLang(p.lang || (/^ja/i.test(navigator.language || "ja") ? "ja" : "en"));
+  $("btnBackStay").addEventListener("click", toStay);
+  $("btnBackYou").addEventListener("click", function () { show("s-you"); bumpIdle(); });
+  $("btnYou").addEventListener("click", function () { show("s-visit"); bumpIdle(); });
+  $("btnVisit").addEventListener("click", afterVisit);
+  window.addEventListener("pagehide", saveAnswer);
   var fld = $("field");
   fld.addEventListener("pointerdown", down);
   fld.addEventListener("pointermove", move);
