@@ -1,4 +1,4 @@
-# MoNsoundscape — 音環境アンケート（試作 v1.5.4）
+# MoNsoundscape — 音環境アンケート（試作 v1.5.5）
 
 LiSH Challenge Program（Good Life on Earth）の音響介入実験で使う、来場者向けの短い音環境アンケートです。MoN Takanawa・Gateway Park に掲示するQRコードから、スマートフォンで開いて答えます。
 
