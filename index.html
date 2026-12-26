@@ -241,7 +241,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.5",
+  appVersion: "1.7.6",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -263,7 +263,7 @@ var CONFIG = {
     introLead: "まちの音の聞こえ方と、過ごしやすさの関係を調べる研究です。",
     details: [
       ["この調査について", "Good Life on Earth（東京大学 One Earth Guardians育成機構）の LiSH Challenge Program の一環として、施設の音環境が、そこで過ごす人の感じ方にどう関わるかを調べています。"],
-      ["記録する内容", "図の上で選んだ位置、「場所の雰囲気に合っているか」「もう少しいたいか」の答え、性別、年代、いましていること、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
+      ["記録する内容", "図の上で選んだ位置、「場所の雰囲気に合っているか」「もう少しいたいか」の答え、性別、年代、その場所でしていたこと、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
       ["回答の使いみち", "研究の目的にだけ使い、個人が分からない形で集計して発表することがあります。"],
       ["謝礼について", "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。ご希望の方は、回答のあとの画面から空メールを送ってください。届いたメールアドレスと差出人名は、抽選と謝礼の送付にだけ使い、送付が済んだら削除します。アンケートの回答には記録されません。"],
       ["未成年の方へ", "中学生以下の方は、保護者の方の同意を得てからお答えください。"]
@@ -280,7 +280,7 @@ var CONFIG = {
     introLead: "A study of how the sounds of a place relate to how comfortable it is to spend time there.",
     details: [
       ["About this study", "This survey is part of the LiSH Challenge Program by Good Life on Earth (One Earth Guardians Development Program, The University of Tokyo). We are studying how the sound environment of a place relates to how people feel there."],
-      ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the atmosphere of the place and whether you want to stay longer, your gender, age group and what you are doing now, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
+      ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the atmosphere of the place and whether you want to stay longer, your gender, age group and what you were doing there, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
       ["How we use your answers", "Your answers are used for research only. Results may be published in a form that does not identify anyone."],
       ["About the gift", "100 people chosen at random will receive a 1,000 yen Amazon gift card. To enter, send us a blank email from the screen after the survey. Your email address and sender name are used only for the draw and for sending the gift, and are deleted afterwards. They are not recorded with your survey answers."],
       ["If you are under 16", "If you are in junior high school or younger, please ask a parent or guardian for permission before answering."]
@@ -314,10 +314,9 @@ var EN = {
   "心地よい": "Pleasant", "にぎやかで心地よい": "Vibrant", "騒がしい": "Chaotic", "単調": "Monotonous", "落ち着く": "Calm",
   "女性": "Female", "男性": "Male", "その他": "Other", "答えない": "Prefer not to say",
   "10代以下": "Under 20", "20代": "20s", "30代": "30s", "40代": "40s", "50代": "50s", "60代": "60s", "70代以上": "70 or over",
-  "いま、{place}で\n何をしていますか？": "What are you doing in {place} now?", "ここ": "this place",
-  "仕事・勉強": "Work or study", 
-  "休んでいる": "Resting", "話している": "Talking", "映像を見ている": "Watching the video",
-  "スマホを見ている": "Looking at my phone", "人を待っている": "Waiting for someone",
+  "{place}では\n何をしていましたか？": "What were you doing in {place}?", "ここ": "this place",
+  "座ってくつろいでいた": "Sitting and relaxing", "横になっていた": "Lying down", "会話をしていた": "Talking", "鑑賞・見学をしていた": "Viewing or looking around",
+  "スマホを見ていた": "Looking at my phone", "読書をしていた": "Reading", "子どもと遊んでいた": "Playing with children",
   "アンケート謝礼の応募": "Survey gift entry"
 };
 
@@ -331,7 +330,7 @@ var SPOT = { MoN: "Tatami", MoN_Tatami: "Tatami", GatewayPark: "Gateway Park" };
 var ABOUT = {
   gender: { opts: ["女性", "男性", "その他", "答えない"] },
   age: { opts: ["10代以下", "20代", "30代", "40代", "50代", "60代", "70代以上", "答えない"] },
-  activity: { multi: true, q: "いま、{place}で\n何をしていますか？", opts: ["休んでいる", "話している", "映像を見ている", "スマホを見ている", "仕事・勉強", "人を待っている", "その他"] }
+  activity: { multi: true, q: "{place}では\n何をしていましたか？", opts: ["座ってくつろいでいた", "横になっていた", "会話をしていた", "鑑賞・見学をしていた", "スマホを見ていた", "読書をしていた", "子どもと遊んでいた", "その他"] }
 };
 
 /* 指を置いた位置に出す言葉（角度0度＝快適、90度＝活気がある）。仮の訳 */
