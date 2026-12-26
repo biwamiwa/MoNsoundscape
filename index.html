@@ -191,7 +191,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 </style>
 <section id="s-gift" class="screen">
   <div class="top"><span>回答を受け付けました</span><span></span></div>
-  <h2>謝礼を受け取りますか？</h2>
+  <h2>最後に、謝礼に<br>応募しますか？</h2>
   <p class="sub" id="giftLead"></p>
   <ol class="steps" id="giftSteps"></ol>
   <div class="addr">
@@ -199,9 +199,9 @@ a.cta.off{opacity:.22;pointer-events:none}
     <div><b id="giftAddr"></b><button id="btnCopy" type="button">コピー</button></div>
   </div>
   <div class="grow"></div>
-  <a id="btnGift" class="cta">メールアプリを開く</a>
+  <a id="btnGift" class="cta">メールを開いて応募する</a>
   <a id="btnGmail" class="cta alt" hidden>Gmailで開く</a>
-  <button id="btnNoGift" class="ghost">終わる</button>
+  <button id="btnNoGift" class="ghost">応募せずに終わる</button>
   <p class="fine" id="giftNote"></p>
 </section>
 
@@ -215,9 +215,9 @@ a.cta.off{opacity:.22;pointer-events:none}
 <section id="s-thanks" class="screen">
   <div class="done">
     <div class="mini" id="mini" aria-hidden="true"><i class="tint t1"></i><i class="tint t2"></i><i class="tint t3"></i><i class="tint t4"></i><i class="dot" id="miniDot"></i></div>
-    <h2>ありがとうございました</h2>
+    <h2>ありがとうございます</h2>
     <p class="sub" id="thanksNote"></p>
-    <button id="btnGiftAgain" class="ghost">謝礼の応募方法を見る</button>
+    <button id="btnGiftAgain" class="ghost">謝礼に応募する</button>
   </div>
 </section>
 
@@ -240,7 +240,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.3",
+  appVersion: "1.7.4",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -269,9 +269,9 @@ var CONFIG = {
     ],
     contact: "実施　Good Life on Earth　LiSH Challenge Program<br>お問い合わせ　miwatanaka@soundoutarch.com（田中）",
     giftLead: "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。",
-    giftSteps: ["下のボタンでメールの作成画面を開く", "何も書かずに、メールの「送信」を押す"],
+    giftSteps: ["下のボタンでメールを開く", "何も書かずに「送信」を押す", "この画面に戻ると完了です"],
     giftNote: "応募はお一人様1回限りです。メールの設定によっては、差出人名も届きます。メールアドレスと差出人名は抽選と謝礼の送付にだけ使い、送付が済んだら削除します。",
-    thanks: "回答は研究に使わせていただきます。"
+    thanks: "回答が記録されました。"
   },
   textEn: {
     introTitle: "How do the sounds here feel to you right now?",
@@ -286,9 +286,9 @@ var CONFIG = {
     ],
     contact: "Good Life on Earth, LiSH Challenge Program<br>Contact: miwatanaka@soundoutarch.com (Tanaka)",
     giftLead: "100 people chosen at random will receive a 1,000 yen Amazon gift card.",
-    giftSteps: ["Tap the button below to open a new email", "Leave it blank and tap Send in your email app"],
+    giftSteps: ["Tap the button below to open an email", "Leave it blank and tap Send", "Come back to this page to finish"],
     giftNote: "One entry per person. Depending on your email settings, your sender name may also reach us. Your address and name are used only for the draw and for sending the gift, and are deleted afterwards.",
-    thanks: "Your answers will be used for our research."
+    thanks: "Your answers have been recorded."
   }
 };
 
@@ -302,10 +302,10 @@ var EN = {
   "この場所に、もう少し<br>いたいと思いますか？": "Would you like to stay here a little longer?",
   "まったく思わない": "Not at all", "とても思う": "Very much",
   "あなたについて<br>教えてください": "About you", "性別": "Gender", "年代": "Age group", "複数可": "Choose any", "回答を送る": "Send answers",
-  "回答を受け付けました": "Your answers have been received", "謝礼を受け取りますか？": "Would you like to enter the gift draw?",
+  "回答を受け付けました": "Your answers have been received", "最後に、謝礼に<br>応募しますか？": "One last thing: enter the gift draw?",
   "メールアプリが開かないときの宛先": "If your email app does not open, write to", "コピー": "Copy", "コピーしました": "Copied", "長押しでコピー": "Hold to copy",
-  "メールアプリを開く": "Open email app", "Gmailで開く": "Open in Gmail", "終わる": "Finish",
-  "ありがとうございました": "Thank you", "謝礼の応募方法を見る": "How to enter the gift draw",
+  "メールを開いて応募する": "Open email to enter", "Gmailで開く": "Open in Gmail", "応募せずに終わる": "Finish without entering", "メールを送ったので終わる": "I sent the email, finish",
+  "ありがとうございます": "Thank you", "謝礼に応募する": "Enter the gift draw", "メールを送れなかったとき": "Could not send the email?",
   "この端末からはすでに回答をいただいています。": "We have already received an answer from this device.",
   "中心は「どちらでもない」": "The center means neither", "どちらでもない": "Neither", "位置は何度でも変えられます": "You can move it as often as you like",
   "少し ": "Slightly ", "とても ": "Very ",
@@ -464,6 +464,7 @@ function up() {
 
 /* ===== 流れ ===== */
 function startSurvey() {
+  giftReset();
   if (recentlyDone()) { showAlreadyDone(); return; }
   state = newState();
   state.tStart = state.tGridShown = Date.now();
@@ -540,7 +541,22 @@ function finish() {
   show("s-thanks");
   if (params.mode === "kiosk") setTimeout(function () { show("s-intro"); }, 4000);
 }
+/* 謝礼のメール。送信できたかはブラウザから分からないので、メールを開いて戻ってきたら最後の画面に進む */
+var mailOpened = false, mailLeft = false;
+function giftReset() { mailOpened = mailLeft = false; $("btnNoGift").textContent = tr("応募せずに終わる"); $("btnGiftAgain").textContent = tr("謝礼に応募する"); }
+function giftStarted() {
+  $("btnNoGift").textContent = tr("メールを送ったので終わる");
+  $("btnGiftAgain").textContent = tr("メールを送れなかったとき");
+  bumpIdle();
+}
+function openMail() { mailOpened = true; mailLeft = false; giftStarted(); }
+function onVisible() {
+  if (!mailOpened || !$("s-gift").classList.contains("on")) return;
+  if (document.hidden) mailLeft = true;
+  else if (mailLeft) { mailOpened = mailLeft = false; finish(); }
+}
 function copyAddr() {
+  giftStarted();
   var b = $("btnCopy");
   function sel() { var g = getSelection(), rg = document.createRange(); rg.selectNodeContents($("giftAddr")); g.removeAllRanges(); g.addRange(rg); b.textContent = tr("長押しでコピー"); }
   try { navigator.clipboard.writeText(CONFIG.gift.mailTo).then(function () { b.textContent = tr("コピーしました"); }, sel); } catch (e) { sel(); }
@@ -677,8 +693,9 @@ function boot(p) {
   $("btnBack").addEventListener("click", toFit);
   $("btnBackIntro").addEventListener("click", function () { clearTimeout(idleTimer); show("s-intro"); });
   $("btnCopy").addEventListener("click", copyAddr);
-  $("btnGift").addEventListener("click", bumpIdle);
-  $("btnGmail").addEventListener("click", bumpIdle);
+  $("btnGift").addEventListener("click", openMail);
+  $("btnGmail").addEventListener("click", openMail);
+  document.addEventListener("visibilitychange", onVisible);
   $("btnGiftAgain").addEventListener("click", function () { show("s-gift"); });
   $("btnNoGift").addEventListener("click", finish);
   $("btnFlush").addEventListener("click", function () { flush(); setTimeout(showAdmin, 1500); });
