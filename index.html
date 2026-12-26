@@ -169,7 +169,7 @@ details[open] summary::after{content:"−"}
 </section>
 <section id="s-visit" class="screen about">
   <div class="top"><span class="num">5 / 5</span><button id="btnBackYou">戻る</button></div>
-  <h2 id="qActivity"></h2>
+  <h2 id="qActivity" style="white-space:pre-line"></h2>
   <p class="sub">複数可</p>
   <div class="chips" id="c-activity" role="group" aria-labelledby="qActivity"></div>
   <div class="grow"></div>
@@ -314,7 +314,7 @@ var EN = {
   "心地よい": "Pleasant", "にぎやかで心地よい": "Vibrant", "騒がしい": "Chaotic", "単調": "Monotonous", "落ち着く": "Calm",
   "女性": "Female", "男性": "Male", "その他": "Other", "答えない": "Prefer not to say",
   "10代以下": "Under 20", "20代": "20s", "30代": "30s", "40代": "40s", "50代": "50s", "60代": "60s", "70代以上": "70 or over",
-  "いま、{place}で何をしていますか？": "What are you doing in {place} now?", "ここ": "this place",
+  "いま、{place}で\n何をしていますか？": "What are you doing in {place} now?", "ここ": "this place",
   "仕事・勉強": "Work or study", 
   "休んでいる": "Resting", "話している": "Talking", "映像を見ている": "Watching the video",
   "スマホを見ている": "Looking at my phone", "人を待っている": "Waiting for someone",
@@ -331,7 +331,7 @@ var SPOT = { MoN: "Tatami", MoN_Tatami: "Tatami", GatewayPark: "Gateway Park" };
 var ABOUT = {
   gender: { opts: ["女性", "男性", "その他", "答えない"] },
   age: { opts: ["10代以下", "20代", "30代", "40代", "50代", "60代", "70代以上", "答えない"] },
-  activity: { multi: true, q: "いま、{place}で何をしていますか？", opts: ["休んでいる", "話している", "映像を見ている", "スマホを見ている", "仕事・勉強", "人を待っている", "その他"] }
+  activity: { multi: true, q: "いま、{place}で\n何をしていますか？", opts: ["休んでいる", "話している", "映像を見ている", "スマホを見ている", "仕事・勉強", "人を待っている", "その他"] }
 };
 
 /* 指を置いた位置に出す言葉（角度0度＝快適、90度＝活気がある）。仮の訳 */
