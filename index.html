@@ -32,8 +32,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .screen.on{display:flex}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);min-height:28px;margin-bottom:8px}
-.lang{display:flex;align-items:center;gap:10px}
-.lang button{min-height:44px;margin:-8px 0;padding:0;color:var(--ink);font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.lang{display:flex;align-items:center;gap:8px;font-size:17px}
+.lang i{font-style:normal;color:var(--line)}
+.lang button{min-height:44px;margin:-8px 0;padding:0 2px;color:var(--sub);font-size:17px}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:700}
 .top b{font-weight:500;color:var(--ink)}
 h1{font-size:clamp(30px,8.4vw,42px);line-height:1.22;font-weight:700;letter-spacing:-.01em;margin:6px 0 16px}
 h1 small{display:block;margin-top:10px;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:0;color:var(--sub)}
@@ -68,7 +70,7 @@ details[open] summary::after{content:"−"}
 .contact{font-size:12px;color:var(--sub);text-align:center;margin:14px 0 0;line-height:1.7;-webkit-user-select:text;user-select:text}
 </style>
 <section id="s-intro" class="screen on">
-  <div class="top"><b id="siteName"></b><span class="lang"><span class="num">約1分</span><button id="btnLang" type="button"></button></span></div>
+  <div class="top"><span class="lang" role="group" aria-label="言語 / Language"><button id="btnJa" type="button" lang="ja">日本語</button><i>/</i><button id="btnEn" type="button" lang="en">English</button></span><span class="num">約1分</span></div>
   <div class="hero" aria-hidden="true">
     <span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span>
     <svg viewBox="0 0 310 200" fill="none" stroke="currentColor" stroke-opacity=".35">
@@ -241,7 +243,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.7",
+  appVersion: "1.7.8",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -321,8 +323,6 @@ var EN = {
   "アンケート謝礼の応募": "Survey gift entry"
 };
 
-var SITE_NAMES = { MoN: "MoN Takanawa", MoN_Tatami: "MoN Takanawa　Tatami", GatewayPark: "Gateway Park", MIMURE: "MIMURE" };
-
 /* 軸の両端 */
 var AXES = { right: "快適", left: "不快", top: "活気がある", bottom: "活気がない" };
 
@@ -370,8 +370,8 @@ function setLang(l) {
   LANG = l === "en" ? "en" : "ja";
   document.documentElement.lang = LANG;
   STATIC.forEach(function (e) { e[0].innerHTML = tr(e[1]); });
-  $("btnLang").textContent = LANG === "en" ? "日本語" : "English";
-  $("btnLang").lang = LANG === "en" ? "ja" : "en";
+  $("btnJa").setAttribute("aria-pressed", LANG === "ja");
+  $("btnEn").setAttribute("aria-pressed", LANG === "en");
   renderText();
 }
 function collectStatic() {
@@ -381,7 +381,6 @@ function collectStatic() {
 /* ===== 文章 ===== */
 function renderText() {
   var T = LANG === "en" ? CONFIG.textEn : CONFIG.text;
-  $("siteName").textContent = SITE_NAMES[params.site] || (params.site === "unknown" ? "音環境アンケート" : params.site);
   $("introTitle").innerHTML = T.introTitleBySite[params.site] || T.introTitle;
   $("introLead").textContent = T.introLead;
   $("introDetails").innerHTML = T.details.filter(function (d, i) { return CONFIG.gift.enabled || i !== 3; })
@@ -648,7 +647,8 @@ function boot(p) {
   params.test = p.test === "1";
   params.admin = p.admin === "1";
   collectStatic();
-  $("btnLang").addEventListener("click", function () { setLang(LANG === "en" ? "ja" : "en"); });
+  $("btnJa").addEventListener("click", function () { setLang("ja"); });
+  $("btnEn").addEventListener("click", function () { setLang("en"); });
   var fs = $("fitScale");
   [1, 2, 3, 4, 5].forEach(function (n) {
     var b = document.createElement("button");

@@ -1,4 +1,4 @@
-# MoNsoundscape — 音環境アンケート（試作 v1.7.7）
+# MoNsoundscape — 音環境アンケート（試作 v1.7.8）
 
 LiSH Challenge Program（Good Life on Earth）の音響介入実験で使う、来場者向けの短い音環境アンケートです。MoN Takanawa・Gateway Park に掲示するQRコードから、スマートフォンで開いて答えます。
 
@@ -16,7 +16,7 @@ LiSH Challenge Program（Good Life on Earth）の音響介入実験で使う、�
 
 ## URLパラメータ
 - `?site=MoN` / `MoN_Tatami` / `GatewayPark`：回答した場所（既定は MoN）
-- `&lang=en` / `&lang=ja`：最初に出す言語。指定しなければスマホの言語に合わせる（日本語以外は英語）。画面の右上で切り替えられる
+- `&lang=en` / `&lang=ja`：最初に出す言語。指定しなければスマホの言語に合わせる（日本語以外は英語）。最初の画面の左上で切り替えられる
 - `&mode=kiosk`：店頭の端末用（回答後に最初の画面へ戻る）。既定は `qr`
 - `&test=1`：テスト回答として記録
 - `&admin=1`：この端末に残っている回答の確認・送り直し・CSV
