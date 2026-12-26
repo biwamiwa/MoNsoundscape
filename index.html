@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);min-height:28px;margin-bottom:8px}
 .top b{font-weight:500;color:var(--ink)}
 h1{font-size:clamp(30px,8.4vw,42px);line-height:1.22;font-weight:700;letter-spacing:-.01em;margin:6px 0 16px}
+h1 small{display:block;margin-top:10px;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:0;color:var(--sub)}
 h2{font-size:clamp(22px,6vw,27px);line-height:1.38;font-weight:700;margin:4px 0 6px}
 .sub{color:var(--sub);font-size:15px;margin:0 0 14px}
 .grow{flex:1}
@@ -202,7 +203,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.5.3",
+  appVersion: "1.5.4",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -217,6 +218,10 @@ var CONFIG = {
   },
   text: {
     introTitle: "いま、この場所の<br>音の雰囲気を<br>教えてください",
+    introTitleBySite: {              // 場所ごとに見出しを変えるとき（MoNの掲示と同じ文）
+      MoN: "Tatamiの「音」、<br>どう感じましたか？<small lang=\"en\">How do you feel the sounds in Tatami?</small>",
+      MoN_Tatami: "Tatamiの「音」、<br>どう感じましたか？<small lang=\"en\">How do you feel the sounds in Tatami?</small>"
+    },
     introLead: "まちの音の聞こえ方と、過ごしやすさの関係を調べる研究です。",
     facts: ["<b>質問は2つ</b>", "<b>名前は聞きません</b>", "途中でやめても大丈夫"],
     details: [
@@ -272,7 +277,7 @@ function giftOn() { return CONFIG.gift.enabled && params.mode !== "kiosk"; }
 function renderText() {
   var T = CONFIG.text;
   $("siteName").textContent = SITE_NAMES[params.site] || (params.site === "unknown" ? "音環境アンケート" : params.site);
-  $("introTitle").innerHTML = T.introTitle;
+  $("introTitle").innerHTML = T.introTitleBySite[params.site] || T.introTitle;
   $("introLead").textContent = T.introLead;
   $("introFacts").innerHTML = T.facts.map(function (f) { return "<li>" + f + "</li>"; }).join("");
   $("introDetails").innerHTML = T.details.filter(function (d) { return CONFIG.gift.enabled || d[0] !== "謝礼について"; })
