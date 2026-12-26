@@ -241,7 +241,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.6",
+  appVersion: "1.7.7",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -317,6 +317,7 @@ var EN = {
   "{place}では\n何をしていましたか？": "What were you doing in {place}?", "ここ": "this place",
   "座ってくつろいでいた": "Sitting and relaxing", "横になっていた": "Lying down", "会話をしていた": "Talking", "鑑賞・見学をしていた": "Viewing or looking around",
   "スマホを見ていた": "Looking at my phone", "読書をしていた": "Reading", "子どもと遊んでいた": "Playing with children",
+  "イベントに参加をしていた": "Taking part in an event", "立ち寄っただけ": "Just stopped by",
   "アンケート謝礼の応募": "Survey gift entry"
 };
 
@@ -330,7 +331,7 @@ var SPOT = { MoN: "Tatami", MoN_Tatami: "Tatami", GatewayPark: "Gateway Park" };
 var ABOUT = {
   gender: { opts: ["女性", "男性", "その他", "答えない"] },
   age: { opts: ["10代以下", "20代", "30代", "40代", "50代", "60代", "70代以上", "答えない"] },
-  activity: { multi: true, q: "{place}では\n何をしていましたか？", opts: ["座ってくつろいでいた", "横になっていた", "会話をしていた", "鑑賞・見学をしていた", "スマホを見ていた", "読書をしていた", "子どもと遊んでいた", "その他"] }
+  activity: { multi: true, q: "{place}では\n何をしていましたか？", opts: ["座ってくつろいでいた", "横になっていた", "会話をしていた", "スマホを見ていた", "読書をしていた", "鑑賞・見学をしていた", "イベントに参加をしていた", "子どもと遊んでいた", "立ち寄っただけ", "その他"] }
 };
 
 /* 指を置いた位置に出す言葉（角度0度＝快適、90度＝活気がある）。仮の訳 */
