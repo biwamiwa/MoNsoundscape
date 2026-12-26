@@ -240,7 +240,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.0",
+  appVersion: "1.7.1",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -313,11 +313,11 @@ var EN = {
   "心地よい": "Pleasant", "にぎやかで心地よい": "Vibrant", "騒がしい": "Chaotic", "単調": "Monotonous", "落ち着く": "Calm",
   "女性": "Female", "男性": "Male", "その他": "Other", "答えない": "Prefer not to say",
   "10代以下": "Under 20", "20代": "20s", "30代": "30s", "40代": "40s", "50代": "50s", "60代": "60s", "70代以上": "70 or over",
-  "{place}には、何をしに来ましたか？": "What brought you to {place}?", "いま、{place}で何をしていますか？": "What are you doing at {place} now?", "ここ": "this place",
+  "{place}には、何をしに来ましたか？": "What brought you to {place}?", "いま、{place}で何をしていますか？": "What are you doing in {place} now?", "ここ": "this place",
   "展示・イベント": "Exhibition or event", "食事・カフェ": "Food or cafe", "買い物": "Shopping", "休憩": "Taking a break", "待ち合わせ": "Meeting someone",
   "仕事・勉強": "Work or study", "散歩・見学": "Walking around", "通りがかり": "Just passing by",
-  "休んでいる": "Resting", "話している": "Talking", "展示・イベントを見ている": "Seeing an exhibition or event", "飲食している": "Eating or drinking",
-  "スマホや本を見ている": "Using a phone or reading", "人を待っている": "Waiting for someone", "歩いている": "Walking",
+  "休んでいる": "Resting", "話している": "Talking", "映像を見ている": "Watching the video",
+  "スマホを見ている": "Looking at my phone", "人を待っている": "Waiting for someone",
   "アンケート謝礼の応募": "Survey gift entry"
 };
 
@@ -327,12 +327,13 @@ var SITE_NAMES = { MoN: "MoN Takanawa", MoN_Tatami: "MoN Takanawa　Tatami", Gat
 var AXES = { right: "快適", left: "不快", top: "活気がある", bottom: "活気がない" };
 
 /* 回答者についての質問。{place} には場所の名前が入る。multi は複数選択 */
+var SPOT = { MoN: "Tatami", MoN_Tatami: "Tatami", GatewayPark: "Gateway Park" };   // 「何をしていますか」に入る場所
 var PLACE = { MoN: "MoN", MoN_Tatami: "MoN", GatewayPark: "Gateway Park" };
 var ABOUT = {
   gender: { opts: ["女性", "男性", "その他", "答えない"] },
   age: { opts: ["10代以下", "20代", "30代", "40代", "50代", "60代", "70代以上", "答えない"] },
   purpose: { multi: true, q: "{place}には、何をしに来ましたか？", opts: ["展示・イベント", "食事・カフェ", "買い物", "休憩", "待ち合わせ", "仕事・勉強", "散歩・見学", "通りがかり", "その他"] },
-  activity: { multi: true, q: "いま、{place}で何をしていますか？", opts: ["休んでいる", "話している", "展示・イベントを見ている", "飲食している", "スマホや本を見ている", "仕事・勉強", "人を待っている", "歩いている", "その他"] }
+  activity: { multi: true, q: "いま、{place}で何をしていますか？", opts: ["休んでいる", "話している", "映像を見ている", "スマホを見ている", "仕事・勉強", "人を待っている", "その他"] }
 };
 
 /* 指を置いた位置に出す言葉（角度0度＝快適、90度＝活気がある）。仮の訳 */
@@ -408,10 +409,10 @@ function renderText() {
   Object.keys(ABOUT).forEach(function (k) {
     var b = $("c-" + k).children;
     for (var i = 0; i < b.length; i++) b[i].textContent = tr(ABOUT[k].opts[i]);
-    $("c-" + k).setAttribute("aria-label", tr({ gender: "性別", age: "年代" }[k] || ABOUT[k].q).replace("{place}", tr(PLACE[params.site] || "ここ")));
+    $("c-" + k).setAttribute("aria-label", tr({ gender: "性別", age: "年代" }[k] || ABOUT[k].q).replace("{place}", tr((k === "activity" ? SPOT : PLACE)[params.site] || "ここ")));
   });
   $("qPurpose").textContent = tr(ABOUT.purpose.q).replace("{place}", tr(PLACE[params.site] || "ここ"));
-  $("qActivity").textContent = tr(ABOUT.activity.q).replace("{place}", tr(PLACE[params.site] || "ここ"));
+  $("qActivity").textContent = tr(ABOUT.activity.q).replace("{place}", tr(SPOT[params.site] || "ここ"));
 }
 
 /* ===== 2軸の図 ===== */
