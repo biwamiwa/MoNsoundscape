@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>音環境アンケート</title>
+<meta name="claude:search" content="スマートフォンで答える短い音環境アンケートの試作画面。QRコードから開き、快適さと活気の2軸の図を指でなぞって今いる場所の音の感じ方を答え、もう少しいたいかを5段階で選ぶ。説明と同意の画面、謝礼を希望する人がボタンからメールアプリを開いて応募の空メールを送る画面がある。白地に黒の文字、四隅に淡い色が広がる気分の地図のような図。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -19,6 +20,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--q3);outline-offset:3px;border-radius:12px}
+[hidden]{display:none!important}
 .num{font-family:Inter,system-ui,sans-serif;font-feature-settings:"tnum"}
 </style>
 </head>
@@ -140,23 +142,28 @@ details[open] summary::after{content:"−"}
 
 <!-- 4. 謝礼 -->
 <style>
-.inp{display:block;width:100%;font:inherit;font-size:17px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:18px 0 6px;-webkit-user-select:text;user-select:text}
-.inp:focus{border-color:var(--ink);outline:0}
-.err{color:var(--q2);font-size:13px;min-height:1.5em;margin:0 0 8px}
+a.cta{display:flex;align-items:center;justify-content:center;text-decoration:none}
+a.cta.off{opacity:.22;pointer-events:none}
+.steps{margin:6px 0 20px;padding-left:1.4em;font-size:15px}.steps li{margin:4px 0}
+.addr{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px}
+.addr p{margin:0;font-size:13px;color:var(--sub)}
+.addr div{display:flex;align-items:center;gap:10px;margin-top:4px}
+.addr b{flex:1;font-size:15px;font-weight:500;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.addr button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font-size:14px}
 .fine{font-size:12px;color:var(--sub);text-align:center;margin:12px 0 0}
 </style>
 <section id="s-gift" class="screen">
   <div class="top"><span>回答を受け付けました</span><span></span></div>
   <h2>謝礼を受け取りますか？</h2>
   <p class="sub" id="giftLead"></p>
-  <form id="giftForm" novalidate>
-    <label for="giftEmail" class="sub" style="display:block;margin:0">メールアドレス</label>
-    <input id="giftEmail" class="inp" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
-    <p class="err" id="giftErr"></p>
-  </form>
+  <ol class="steps" id="giftSteps"></ol>
+  <div class="addr">
+    <p>メールアプリが開かないときの宛先</p>
+    <div><b id="giftAddr"></b><button id="btnCopy" type="button">コピー</button></div>
+  </div>
   <div class="grow"></div>
-  <button id="btnGift" class="cta" form="giftForm" type="submit">送信して終わる</button>
-  <button id="btnNoGift" class="ghost">受け取らずに終わる</button>
+  <a id="btnGift" class="cta">メールアプリを開く</a>
+  <button id="btnNoGift" class="ghost">終わる</button>
   <p class="fine" id="giftNote"></p>
 </section>
 
@@ -172,6 +179,7 @@ details[open] summary::after{content:"−"}
     <div class="mini" id="mini" aria-hidden="true"><i class="tint t1"></i><i class="tint t2"></i><i class="tint t3"></i><i class="tint t4"></i><i class="dot" id="miniDot"></i></div>
     <h2>ありがとうございました</h2>
     <p class="sub" id="thanksNote"></p>
+    <button id="btnGiftAgain" class="ghost">謝礼の応募方法を見る</button>
   </div>
 </section>
 
@@ -194,14 +202,19 @@ details[open] summary::after{content:"−"}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.4.0",
+  appVersion: "1.5.3",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
-  endpoint: "",                    // GAS以外に置くときだけ、GASのURL
+  endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
   sheetRange: "A1",
   idleResetMs: 120000,
+  repeatBlockDays: 30,             // 同じスマホから次に答えられるまでの日数（実験期間中は1回だけ）
   showLiveLabel: true,             // 指を置いた位置の言葉を図の下に出す
-  gift: { enabled: true },
+  gift: {
+    enabled: true,
+    mailTo: "soundoutarchexperiment@gmail.com",                    // 謝礼の応募を受けるメールアドレス
+    subject: "アンケート謝礼の応募"  // 件名。後ろに場所のコードが付く。本文は空
+  },
   text: {
     introTitle: "いま、この場所の<br>音の雰囲気を<br>教えてください",
     introLead: "まちの音の聞こえ方と、過ごしやすさの関係を調べる研究です。",
@@ -210,12 +223,13 @@ var CONFIG = {
       ["この調査について", "Good Life on Earth（東京大学 One Earth Guardians育成機構）の LiSH Challenge Program の一環として、施設の音環境が、そこで過ごす人の感じ方にどう関わるかを調べています。"],
       ["記録する内容", "図の上で選んだ位置、「もう少しいたいか」の答え、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
       ["回答の使いみち", "研究の目的にだけ使い、個人が分からない形で集計して発表することがあります。"],
-      ["謝礼について", "ご希望の方には、回答のあとに入力していただくメールアドレスへ謝礼をお送りします。メールアドレスは謝礼の送付にだけ使い、送付が済んだら削除します。"],
+      ["謝礼について", "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。ご希望の方は、回答のあとの画面から空メールを送ってください。届いたメールアドレスと差出人名は、抽選と謝礼の送付にだけ使い、送付が済んだら削除します。アンケートの回答には記録されません。"],
       ["未成年の方へ", "中学生以下の方は、保護者の方の同意を得てからお答えください。"]
     ],
     contact: "実施　Good Life on Earth　LiSH Challenge Program<br>お問い合わせ　miwatanaka@soundoutarch.com（田中）",
-    giftLead: "電子ギフトの送り先を入力してください。",
-    giftNote: "メールアドレスは謝礼の送付にだけ使い、送付が済んだら削除します。",
+    giftLead: "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。",
+    giftSteps: ["下のボタンでメールアプリを開く", "何も書かずに、そのまま送信する"],
+    giftNote: "応募はお一人様1回限りです。メールの設定によっては、差出人名も届きます。メールアドレスと差出人名は抽選と謝礼の送付にだけ使い、送付が済んだら削除します。",
     thanks: "回答は研究に使わせていただきます。"
   }
 };
@@ -251,6 +265,9 @@ function newState() {
 }
 function cleanSite(v) { return String(v || "unknown").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 32) || "unknown"; }
 
+/* 店頭の端末では、来場者のメールアプリを開けないので謝礼の画面を出さない */
+function giftOn() { return CONFIG.gift.enabled && params.mode !== "kiosk"; }
+
 /* ===== 文章 ===== */
 function renderText() {
   var T = CONFIG.text;
@@ -263,6 +280,13 @@ function renderText() {
   $("contactNote").innerHTML = T.contact;
   $("giftLead").textContent = T.giftLead;
   $("giftNote").textContent = T.giftNote;
+  $("giftSteps").innerHTML = T.giftSteps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+  var to = CONFIG.gift.mailTo;
+  $("giftAddr").innerHTML = to ? esc(to).replace("@", "<wbr>@") : "準備中";
+  $("btnCopy").hidden = !to;
+  $("btnGift").classList.toggle("off", !to);
+  if (to) $("btnGift").href = "mailto:" + to + "?subject=" + encodeURIComponent(CONFIG.gift.subject + "（" + params.site + "）");
+  $("btnGiftAgain").hidden = !giftOn();
   $("labR").textContent = AXES.right; $("labL").textContent = AXES.left;
   $("labT").textContent = AXES.top; $("labB").textContent = AXES.bottom;
 }
@@ -316,6 +340,7 @@ function up() {
 
 /* ===== 流れ ===== */
 function startSurvey() {
+  if (recentlyDone()) { showAlreadyDone(); return; }
   state = newState();
   state.tStart = state.tGridShown = Date.now();
   $("dot").style.display = "none";
@@ -338,31 +363,28 @@ function afterStay(stay, btn) {
     angle_deg: +((Math.atan2(state.arousal, state.valence) * 180 / Math.PI + 360) % 360).toFixed(1),
     x_px: state.xpx, y_px: state.ypx, grid_px: state.gridPx, tap_count: state.tapCount, stay: stay,
     rt_grid_ms: state.tGridTap - state.tGridShown, rt_total_ms: Date.now() - state.tStart,
-    session_id: state.sessionId, app_version: CONFIG.appVersion, gift_email: ""
+    session_id: state.sessionId, app_version: CONFIG.appVersion
   };
-  setTimeout(function () {
-    if (CONFIG.gift.enabled) { $("giftEmail").value = ""; $("giftErr").textContent = ""; show("s-gift"); bumpIdle(); }
-    else finish();
-  }, 220);
+  /* メールアプリに移っても回答が失われないよう、謝礼の画面より先に保存する */
+  enqueue(pending); flush();
+  if (params.mode !== "kiosk") markDone();
+  setTimeout(function () { if (giftOn()) { show("s-gift"); bumpIdle(); } else finish(); }, 220);
 }
 function finish() {
   clearTimeout(idleTimer);
-  if (!pending) return;
+  if (!pending) { show("s-thanks"); return; }
   var md = $("miniDot");
   md.style.left = ((pending.valence + 1) / 2 * 100) + "%";
   md.style.top = ((1 - pending.arousal) / 2 * 100) + "%";
-  enqueue(pending); pending = null; flush();
+  pending = null;
   $("thanksNote").textContent = CONFIG.text.thanks;
   show("s-thanks");
   if (params.mode === "kiosk") setTimeout(function () { show("s-intro"); }, 4000);
-  else markDone();
 }
-function submitGift(e) {
-  e.preventDefault();
-  var v = $("giftEmail").value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.length > 254) { $("giftErr").textContent = "メールアドレスの形を確かめてください"; return; }
-  if (pending) pending.gift_email = v;
-  finish();
+function copyAddr() {
+  var b = $("btnCopy");
+  function sel() { var g = getSelection(), rg = document.createRange(); rg.selectNodeContents($("giftAddr")); g.removeAllRanges(); g.addRange(rg); b.textContent = "長押しでコピー"; }
+  try { navigator.clipboard.writeText(CONFIG.gift.mailTo).then(function () { b.textContent = "コピーしました"; }, sel); } catch (e) { sel(); }
 }
 function localTimeString(d) {
   function z(n) { return (n < 10 ? "0" : "") + n; }
@@ -370,12 +392,15 @@ function localTimeString(d) {
 }
 function bumpIdle() {
   clearTimeout(idleTimer);
-  idleTimer = setTimeout(function () { if (pending) { finish(); return; } state = null; show("s-intro"); }, CONFIG.idleResetMs);
+  idleTimer = setTimeout(function () { if (pending) { finish(); return; } if (recentlyDone()) { show("s-thanks"); return; } state = null; show("s-intro"); }, CONFIG.idleResetMs);
 }
 function markDone() { try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (e) {} }
+function showAlreadyDone() {
+  $("thanksNote").textContent = "この端末からはすでに回答をいただいています。"; $("mini").style.display = "none"; show("s-thanks");
+}
 function recentlyDone() {
   if (params.mode === "kiosk" || params.test) return false;
-  try { var t = +localStorage.getItem(DONE_KEY); return t && Date.now() - t < 30 * 60 * 1000; } catch (e) { return false; }
+  try { var t = +localStorage.getItem(DONE_KEY); return t && Date.now() - t < CONFIG.repeatBlockDays * 86400000; } catch (e) { return false; }
 }
 
 /* ===== 送信（端末に貯めてから送る） ===== */
@@ -393,7 +418,7 @@ function flush() {
     flushing = false;
     if (ok) {
       var q2 = readQueue();
-      q2.forEach(function (r) { if (ids.indexOf(r.session_id) >= 0) { r._sent = true; r.gift_email = ""; } });
+      q2.forEach(function (r) { if (ids.indexOf(r.session_id) >= 0) { r._sent = true; } });
       writeQueue(q2.filter(function (r) { return !r._sent; }).concat(q2.filter(function (r) { return r._sent; }).slice(-200)));
     }
     updateBadge();
@@ -409,9 +434,9 @@ function flush() {
       .then(function () { done(true); }).catch(function () { done(false); });
   } else { flushing = false; updateBadge(); }
 }
-/* 列の順番。gift_email は最後に足した（既存の列はずらさない） */
+/* 列の順番。メールアドレスは回答と一緒に保存しない */
 var ROW_KEYS = ["client_time_local", "client_time", "site", "mode", "test", "valence", "arousal", "intensity", "angle_deg", "stay",
-  "x_px", "y_px", "grid_px", "tap_count", "rt_grid_ms", "rt_total_ms", "session_id", "app_version", "gift_email"];
+  "x_px", "y_px", "grid_px", "tap_count", "rt_grid_ms", "rt_total_ms", "session_id", "app_version"];
 function toRow(r) {
   var row = [localTimeString(new Date())];
   ROW_KEYS.forEach(function (k) { var v = r[k]; row.push(v === undefined || v === null ? "" : v); });
@@ -420,6 +445,7 @@ function toRow(r) {
 function updateBadge() {
   var q = readQueue(), pend = q.filter(function (r) { return !r._sent; }).length, parts = [];
   if (CONFIG.draftText) parts.push("試作版・文章は仮");
+  if (CONFIG.draftText && giftOn() && !CONFIG.gift.mailTo) parts.push("謝礼の宛先が未設定");
   if (params.test) parts.push("テスト");
   if (!mcp && !isGAS() && !CONFIG.endpoint && mcpState !== "checking") parts.push("送信先なし（この端末にだけ残ります）");
   else if (mcpError) parts.push("送信に失敗（未送信 " + pend + " 件）");
@@ -467,7 +493,9 @@ function boot(p) {
   $("btnNext").addEventListener("click", toStay);
   $("btnBack").addEventListener("click", function () { show("s-grid"); bumpIdle(); });
   $("btnBackIntro").addEventListener("click", function () { clearTimeout(idleTimer); show("s-intro"); });
-  $("giftForm").addEventListener("submit", submitGift);
+  $("btnCopy").addEventListener("click", copyAddr);
+  $("btnGift").addEventListener("click", bumpIdle);
+  $("btnGiftAgain").addEventListener("click", function () { show("s-gift"); });
   $("btnNoGift").addEventListener("click", finish);
   $("btnFlush").addEventListener("click", function () { flush(); setTimeout(showAdmin, 1500); });
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
@@ -480,7 +508,7 @@ function boot(p) {
   setInterval(function () { if (!mcp) flush(); }, 60000);
   window.addEventListener("online", function () { if (!mcp) flush(); });
   if (params.admin) { showAdmin(); return; }
-  if (recentlyDone()) { $("thanksNote").textContent = "この端末からはすでに回答をいただいています。"; $("mini").style.display = "none"; show("s-thanks"); }
+  if (recentlyDone()) showAlreadyDone();
   flush();
 }
 function connectMcp() {
