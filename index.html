@@ -125,7 +125,7 @@ details[open] summary::after{content:"−"}
 <!-- 3. 場所に合っているか -->
 <section id="s-fit" class="screen">
   <div class="top"><span class="num">2 / 5</span><button id="btnBackGrid">戻る</button></div>
-  <h2>この場所の音は、この場所に<br>合っていると思いますか？</h2>
+  <h2>流れている音は<br>この場所の雰囲気に<br>合っていると思いますか？</h2>
   <div class="scale num" id="fitScale"></div>
   <div class="ends"><span>まったく合っていない</span><span>とても合っている</span></div>
   <div class="grow"></div>
@@ -240,7 +240,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.1",
+  appVersion: "1.7.2",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -262,7 +262,7 @@ var CONFIG = {
     introLead: "まちの音の聞こえ方と、過ごしやすさの関係を調べる研究です。",
     details: [
       ["この調査について", "Good Life on Earth（東京大学 One Earth Guardians育成機構）の LiSH Challenge Program の一環として、施設の音環境が、そこで過ごす人の感じ方にどう関わるかを調べています。"],
-      ["記録する内容", "図の上で選んだ位置、「場所に合っているか」「もう少しいたいか」の答え、性別、年代、来た目的、いましていること、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
+      ["記録する内容", "図の上で選んだ位置、「場所の雰囲気に合っているか」「もう少しいたいか」の答え、性別、年代、来た目的、いましていること、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
       ["回答の使いみち", "研究の目的にだけ使い、個人が分からない形で集計して発表することがあります。"],
       ["謝礼について", "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。ご希望の方は、回答のあとの画面から空メールを送ってください。届いたメールアドレスと差出人名は、抽選と謝礼の送付にだけ使い、送付が済んだら削除します。アンケートの回答には記録されません。"],
       ["未成年の方へ", "中学生以下の方は、保護者の方の同意を得てからお答えください。"]
@@ -279,7 +279,7 @@ var CONFIG = {
     introLead: "A study of how the sounds of a place relate to how comfortable it is to spend time there.",
     details: [
       ["About this study", "This survey is part of the LiSH Challenge Program by Good Life on Earth (One Earth Guardians Development Program, The University of Tokyo). We are studying how the sound environment of a place relates to how people feel there."],
-      ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the place and whether you want to stay longer, your gender, age group, reason for visiting and what you are doing now, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
+      ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the atmosphere of the place and whether you want to stay longer, your gender, age group, reason for visiting and what you are doing now, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
       ["How we use your answers", "Your answers are used for research only. Results may be published in a form that does not identify anyone."],
       ["About the gift", "100 people chosen at random will receive a 1,000 yen Amazon gift card. To enter, send us a blank email from the screen after the survey. Your email address and sender name are used only for the draw and for sending the gift, and are deleted afterwards. They are not recorded with your survey answers."],
       ["If you are under 16", "If you are in junior high school or younger, please ask a parent or guardian for permission before answering."]
@@ -297,7 +297,7 @@ var EN = {
   "約1分": "About 1 min", "この調査について": "About this study", "同意して回答する": "Agree and start", "戻る": "Back", "次へ": "Next",
   "いま、この場所の音は<br>どんなふうに感じますか？": "How do the sounds here feel to you right now?",
   "近いところに指を置いてください。動かして調整できます。": "Touch the point that fits best. You can move it.",
-  "この場所の音は、この場所に<br>合っていると思いますか？": "Do the sounds here suit this place?",
+  "流れている音は<br>この場所の雰囲気に<br>合っていると思いますか？": "Do the sounds playing here suit the atmosphere of this place?",
   "まったく合っていない": "Not at all", "とても合っている": "Very much",
   "この場所に、もう少し<br>いたいと思いますか？": "Would you like to stay here a little longer?",
   "まったく思わない": "Not at all", "とても思う": "Very much",
