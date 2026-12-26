@@ -169,8 +169,9 @@ details[open] summary::after{content:"−"}
 </section>
 <section id="s-visit" class="screen about">
   <div class="top"><span class="num">5 / 5</span><button id="btnBackYou">戻る</button></div>
-  <p class="q" style="margin-top:4px"><span id="qPurpose"></span><small>複数可</small></p><div class="chips" id="c-purpose" role="group" aria-labelledby="qPurpose"></div>
-  <p class="q"><span id="qActivity"></span><small>複数可</small></p><div class="chips" id="c-activity" role="group" aria-labelledby="qActivity"></div>
+  <h2 id="qActivity"></h2>
+  <p class="sub">複数可</p>
+  <div class="chips" id="c-activity" role="group" aria-labelledby="qActivity"></div>
   <div class="grow"></div>
   <button id="btnVisit" class="cta" disabled>回答を送る</button>
   <div class="bar"><i style="width:83%"></i></div>
@@ -240,7 +241,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.4",
+  appVersion: "1.7.5",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -262,7 +263,7 @@ var CONFIG = {
     introLead: "まちの音の聞こえ方と、過ごしやすさの関係を調べる研究です。",
     details: [
       ["この調査について", "Good Life on Earth（東京大学 One Earth Guardians育成機構）の LiSH Challenge Program の一環として、施設の音環境が、そこで過ごす人の感じ方にどう関わるかを調べています。"],
-      ["記録する内容", "図の上で選んだ位置、「場所の雰囲気に合っているか」「もう少しいたいか」の答え、性別、年代、来た目的、いましていること、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
+      ["記録する内容", "図の上で選んだ位置、「場所の雰囲気に合っているか」「もう少しいたいか」の答え、性別、年代、いましていること、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
       ["回答の使いみち", "研究の目的にだけ使い、個人が分からない形で集計して発表することがあります。"],
       ["謝礼について", "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。ご希望の方は、回答のあとの画面から空メールを送ってください。届いたメールアドレスと差出人名は、抽選と謝礼の送付にだけ使い、送付が済んだら削除します。アンケートの回答には記録されません。"],
       ["未成年の方へ", "中学生以下の方は、保護者の方の同意を得てからお答えください。"]
@@ -279,7 +280,7 @@ var CONFIG = {
     introLead: "A study of how the sounds of a place relate to how comfortable it is to spend time there.",
     details: [
       ["About this study", "This survey is part of the LiSH Challenge Program by Good Life on Earth (One Earth Guardians Development Program, The University of Tokyo). We are studying how the sound environment of a place relates to how people feel there."],
-      ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the atmosphere of the place and whether you want to stay longer, your gender, age group, reason for visiting and what you are doing now, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
+      ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the atmosphere of the place and whether you want to stay longer, your gender, age group and what you are doing now, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
       ["How we use your answers", "Your answers are used for research only. Results may be published in a form that does not identify anyone."],
       ["About the gift", "100 people chosen at random will receive a 1,000 yen Amazon gift card. To enter, send us a blank email from the screen after the survey. Your email address and sender name are used only for the draw and for sending the gift, and are deleted afterwards. They are not recorded with your survey answers."],
       ["If you are under 16", "If you are in junior high school or younger, please ask a parent or guardian for permission before answering."]
@@ -313,9 +314,8 @@ var EN = {
   "心地よい": "Pleasant", "にぎやかで心地よい": "Vibrant", "騒がしい": "Chaotic", "単調": "Monotonous", "落ち着く": "Calm",
   "女性": "Female", "男性": "Male", "その他": "Other", "答えない": "Prefer not to say",
   "10代以下": "Under 20", "20代": "20s", "30代": "30s", "40代": "40s", "50代": "50s", "60代": "60s", "70代以上": "70 or over",
-  "{place}には、何をしに来ましたか？": "What brought you to {place}?", "いま、{place}で何をしていますか？": "What are you doing in {place} now?", "ここ": "this place",
-  "展示・イベント": "Exhibition or event", "食事・カフェ": "Food or cafe", "買い物": "Shopping", "休憩": "Taking a break", "待ち合わせ": "Meeting someone",
-  "仕事・勉強": "Work or study", "散歩・見学": "Walking around", "通りがかり": "Just passing by",
+  "いま、{place}で何をしていますか？": "What are you doing in {place} now?", "ここ": "this place",
+  "仕事・勉強": "Work or study", 
   "休んでいる": "Resting", "話している": "Talking", "映像を見ている": "Watching the video",
   "スマホを見ている": "Looking at my phone", "人を待っている": "Waiting for someone",
   "アンケート謝礼の応募": "Survey gift entry"
@@ -328,11 +328,9 @@ var AXES = { right: "快適", left: "不快", top: "活気がある", bottom: "�
 
 /* 回答者についての質問。{place} には場所の名前が入る。multi は複数選択 */
 var SPOT = { MoN: "Tatami", MoN_Tatami: "Tatami", GatewayPark: "Gateway Park" };   // 「何をしていますか」に入る場所
-var PLACE = { MoN: "MoN", MoN_Tatami: "MoN", GatewayPark: "Gateway Park" };
 var ABOUT = {
   gender: { opts: ["女性", "男性", "その他", "答えない"] },
   age: { opts: ["10代以下", "20代", "30代", "40代", "50代", "60代", "70代以上", "答えない"] },
-  purpose: { multi: true, q: "{place}には、何をしに来ましたか？", opts: ["展示・イベント", "食事・カフェ", "買い物", "休憩", "待ち合わせ", "仕事・勉強", "散歩・見学", "通りがかり", "その他"] },
   activity: { multi: true, q: "いま、{place}で何をしていますか？", opts: ["休んでいる", "話している", "映像を見ている", "スマホを見ている", "仕事・勉強", "人を待っている", "その他"] }
 };
 
@@ -358,7 +356,7 @@ function show(id) {
 }
 function newState() {
   return { sessionId: Math.random().toString(36).slice(2, 10) + Date.now().toString(36),
-    tStart: 0, tGridShown: 0, tGridTap: 0, valence: null, arousal: null, xpx: null, ypx: null, tapCount: 0, appropriate: null, about: { gender: [], age: [], purpose: [], activity: [] } };
+    tStart: 0, tGridShown: 0, tGridTap: 0, valence: null, arousal: null, xpx: null, ypx: null, tapCount: 0, appropriate: null, about: { gender: [], age: [], activity: [] } };
 }
 function cleanSite(v) { return String(v || "unknown").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 32) || "unknown"; }
 
@@ -409,9 +407,8 @@ function renderText() {
   Object.keys(ABOUT).forEach(function (k) {
     var b = $("c-" + k).children;
     for (var i = 0; i < b.length; i++) b[i].textContent = tr(ABOUT[k].opts[i]);
-    $("c-" + k).setAttribute("aria-label", tr({ gender: "性別", age: "年代" }[k] || ABOUT[k].q).replace("{place}", tr((k === "activity" ? SPOT : PLACE)[params.site] || "ここ")));
+    $("c-" + k).setAttribute("aria-label", tr({ gender: "性別", age: "年代" }[k] || ABOUT[k].q).replace("{place}", tr(SPOT[params.site] || "ここ")));
   });
-  $("qPurpose").textContent = tr(ABOUT.purpose.q).replace("{place}", tr(PLACE[params.site] || "ここ"));
   $("qActivity").textContent = tr(ABOUT.activity.q).replace("{place}", tr(SPOT[params.site] || "ここ"));
 }
 
@@ -507,7 +504,7 @@ function drawAbout() {
     for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", state.about[k].indexOf(ABOUT[k].opts[i]) >= 0);
   });
   $("btnYou").disabled = !(state.about.gender.length && state.about.age.length);
-  $("btnVisit").disabled = !(state.about.purpose.length && state.about.activity.length);
+  $("btnVisit").disabled = !state.about.activity.length;
 }
 function pick(k, o) {
   var a = state.about[k], i = a.indexOf(o);
@@ -609,7 +606,7 @@ function flush() {
       .then(function () { done(true); }).catch(function () { done(false); });
   } else { flushing = false; updateBadge(); }
 }
-/* 列の順番。メールアドレスは回答と一緒に保存しない */
+/* 列の順番。purpose（来た目的）は質問をやめたので空欄。列をずらさないため残している。メールアドレスは回答と一緒に保存しない */
 var ROW_KEYS = ["client_time_local", "client_time", "site", "mode", "test", "valence", "arousal", "intensity", "angle_deg", "stay",
   "x_px", "y_px", "grid_px", "tap_count", "rt_grid_ms", "rt_total_ms", "session_id", "app_version", "appropriate", "gender", "age", "purpose", "activity", "lang"];
 function toRow(r) {
@@ -629,7 +626,7 @@ function updateBadge() {
 }
 
 /* ===== 管理用 ===== */
-var COLS = ["client_time_local", "site", "mode", "test", "valence", "arousal", "intensity", "angle_deg", "stay", "appropriate", "gender", "age", "purpose", "activity", "rt_grid_ms", "rt_total_ms", "tap_count", "session_id"];
+var COLS = ["client_time_local", "site", "mode", "test", "valence", "arousal", "intensity", "angle_deg", "stay", "appropriate", "gender", "age", "activity", "rt_grid_ms", "rt_total_ms", "tap_count", "session_id"];
 function showAdmin() {
   var q = readQueue(), pend = q.filter(function (r) { return !r._sent; }).length;
   $("adminInfo").textContent = "この端末の記録 " + q.length + " 件（うち未送信 " + pend + " 件）";
