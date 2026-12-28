@@ -67,6 +67,7 @@ details[open] summary::after{content:"−"}
 .more{padding:0 0 12px;-webkit-user-select:text;user-select:text}
 .more h3{font-size:14px;font-weight:700;margin:12px 0 2px}
 .more p{font-size:14px;color:var(--sub);margin:0}
+.more p+p{margin-top:4px}
 .contact{font-size:12px;color:var(--sub);text-align:center;margin:14px 0 0;line-height:1.7;-webkit-user-select:text;user-select:text}
 </style>
 <section id="s-intro" class="screen on">
@@ -243,7 +244,7 @@ a.cta.off{opacity:.22;pointer-events:none}
 <script>
 /* ===== 設定 ===== */
 var CONFIG = {
-  appVersion: "1.7.8",
+  appVersion: "1.7.9",
   draftText: true,                 // 文章が確定するまで true（画面下に「試作版」と出る）
   endpoint: "https://script.google.com/macros/s/AKfycbzGbBrXySehdGVKfOSr0h40zoZN9Ox4aIHXOiZ4NO1OVvwXW1pK-RyZaDdXN3dNBDim/exec",                    // GAS以外に置くときだけ、GASのURL
   sheetId: "17eWkEsOua-aj8Ji3sHhm1cX85xtD_uPz53RiJO_Rcfo",
@@ -267,13 +268,13 @@ var CONFIG = {
       ["この調査について", "Good Life on Earth（東京大学 One Earth Guardians育成機構）の LiSH Challenge Program の一環として、施設の音環境が、そこで過ごす人の感じ方にどう関わるかを調べています。"],
       ["記録する内容", "図の上で選んだ位置、「場所の雰囲気に合っているか」「もう少しいたいか」の答え、性別、年代、その場所でしていたこと、回答した時刻と場所、回答にかかった時間です。名前やお使いの端末の情報は記録しません。"],
       ["回答の使いみち", "研究の目的にだけ使い、個人が分からない形で集計して発表することがあります。"],
-      ["謝礼について", "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。ご希望の方は、回答のあとの画面から空メールを送ってください。届いたメールアドレスと差出人名は、抽選と謝礼の送付にだけ使い、送付が済んだら削除します。アンケートの回答には記録されません。"],
+      ["謝礼について", "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。ご希望の方は、回答のあとの画面から空メールを送ってください。\n・当選者の発表は、2027年3月31日までにメールでギフトカードをお送りすることをもって代えさせていただきます。\n・落選された方へのご連絡はいたしません。当落や送付の日時についてのお問い合わせにはお答えできません。\n・メールアドレスの誤りや受信設定など、回答者側のご事情でギフトカードをお送りできなかった場合、再送はいたしません。\n・届いたメールアドレスと差出人名は、抽選とギフトカードの送付にだけ使い、送付の手続きが済んだら完全に削除します。アンケートの回答には記録されません。"],
       ["未成年の方へ", "中学生以下の方は、保護者の方の同意を得てからお答えください。"]
     ],
     contact: "実施　Good Life on Earth　LiSH Challenge Program<br>お問い合わせ　miwatanaka@soundoutarch.com（田中）",
     giftLead: "抽選で100名様に、Amazonギフトカード1,000円分をお送りします。",
     giftSteps: ["下のボタンでメールを開く", "何も書かずに「送信」を押す", "この画面に戻ると完了です"],
-    giftNote: "応募はお一人様1回限りです。メールの設定によっては、差出人名も届きます。メールアドレスと差出人名は抽選と謝礼の送付にだけ使い、送付が済んだら削除します。",
+    giftNote: "応募はお一人様1回限りです。メールの設定によっては、差出人名も届きます。当選者の発表は、2027年3月31日までのギフトカードの送付をもって代えさせていただきます（落選のご連絡はいたしません）。メールアドレスと差出人名は抽選とギフトカードの送付にだけ使い、送付の手続きが済んだら完全に削除します。",
     thanks: "回答が記録されました。"
   },
   textEn: {
@@ -284,13 +285,13 @@ var CONFIG = {
       ["About this study", "This survey is part of the LiSH Challenge Program by Good Life on Earth (One Earth Guardians Development Program, The University of Tokyo). We are studying how the sound environment of a place relates to how people feel there."],
       ["What we record", "The point you choose on the chart, your answers on whether the sounds suit the atmosphere of the place and whether you want to stay longer, your gender, age group and what you were doing there, the time and place of your answers, and how long they took. We do not record your name or any information about your device."],
       ["How we use your answers", "Your answers are used for research only. Results may be published in a form that does not identify anyone."],
-      ["About the gift", "100 people chosen at random will receive a 1,000 yen Amazon gift card. To enter, send us a blank email from the screen after the survey. Your email address and sender name are used only for the draw and for sending the gift, and are deleted afterwards. They are not recorded with your survey answers."],
+      ["About the gift", "100 people chosen at random will receive a 1,000 yen Amazon gift card. To enter, send us a blank email from the screen after the survey.\n- Winners will be notified only by receiving the gift card by email by March 31, 2027.\n- We will not contact those who are not selected, and we cannot answer questions about the results or when the gift cards will be sent.\n- If we cannot deliver the gift card because of an incorrect address, email settings or other reasons on your side, we will not send it again.\n- Your email address and sender name are used only for the draw and for sending the gift card, and are permanently deleted once sending is complete. They are not recorded with your survey answers."],
       ["If you are under 16", "If you are in junior high school or younger, please ask a parent or guardian for permission before answering."]
     ],
     contact: "Good Life on Earth, LiSH Challenge Program<br>Contact: miwatanaka@soundoutarch.com (Tanaka)",
     giftLead: "100 people chosen at random will receive a 1,000 yen Amazon gift card.",
     giftSteps: ["Tap the button below to open an email", "Leave it blank and tap Send", "Come back to this page to finish"],
-    giftNote: "One entry per person. Depending on your email settings, your sender name may also reach us. Your address and name are used only for the draw and for sending the gift, and are deleted afterwards.",
+    giftNote: "One entry per person. Depending on your email settings, your sender name may also reach us. Winners will be notified only by receiving the gift card by email by March 31, 2027 (we will not contact those who are not selected). Your address and name are used only for the draw and for sending the gift card, and are permanently deleted once sending is complete.",
     thanks: "Your answers have been recorded."
   }
 };
@@ -384,7 +385,7 @@ function renderText() {
   $("introTitle").innerHTML = T.introTitleBySite[params.site] || T.introTitle;
   $("introLead").textContent = T.introLead;
   $("introDetails").innerHTML = T.details.filter(function (d, i) { return CONFIG.gift.enabled || i !== 3; })
-    .map(function (d) { return "<h3>" + esc(d[0]) + "</h3><p>" + esc(d[1]) + "</p>"; }).join("");
+    .map(function (d) { return "<h3>" + esc(d[0]) + "</h3>" + d[1].split("\n").map(function (x) { return "<p>" + esc(x) + "</p>"; }).join(""); }).join("");
   $("contactNote").innerHTML = T.contact;
   $("giftLead").textContent = T.giftLead;
   $("giftNote").textContent = T.giftNote;
